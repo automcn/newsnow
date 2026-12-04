@@ -78,14 +78,14 @@ export const originSources = {
       quick: {
         type: "realtime",
         interval: Time.Fast,
-        title: "实时快讯",
+        title: "快讯",
       },
       news: {
-        title: "最新资讯",
+        title: "最新",
         interval: Time.Common,
       },
       hot: {
-        title: "最热文章",
+        title: "最热",
         type: "hottest",
         interval: Time.Common,
       },
@@ -95,13 +95,16 @@ export const originSources = {
     name: "36氪",
     type: "realtime",
     color: "blue",
-    // cloudflare pages cannot access
-    disable: "cf",
     home: "https://36kr.com",
     column: "tech",
+    disable: "cf",
     sub: {
       quick: {
         title: "快讯",
+      },
+      renqi: {
+        type: "hottest",
+        title: "人气榜",
       },
     },
   },
@@ -115,10 +118,26 @@ export const originSources = {
   "hupu": {
     name: "虎扑",
     home: "https://hupu.com",
-    column: "china",
+    column: "sports",
     title: "主干道热帖",
     type: "hottest",
     color: "red",
+  },
+  "dongqiudi": {
+    name: "懂球帝",
+    title: "头条",
+    type: "realtime",
+    column: "sports",
+    color: "green",
+    home: "https://www.dongqiudi.com",
+  },
+  "aihot": {
+    name: "AIHOT",
+    type: "realtime",
+    column: "tech",
+    color: "blue",
+    interval: Time.Fast,
+    home: "https://aihot.news/all",
   },
   "tieba": {
     name: "百度贴吧",
@@ -171,7 +190,7 @@ export const originSources = {
     home: "https://bbs.pcbeta.com",
     sub: {
       windows11: {
-        title: "Windows 11",
+        title: "Win11",
         type: "realtime",
         interval: Time.Fast,
       },
@@ -413,6 +432,74 @@ export const originSources = {
       },
     },
   },
+  "douban": {
+    name: "豆瓣",
+    column: "china",
+    title: "热门电影",
+    color: "green",
+    type: "hottest",
+    home: "https://www.douban.com",
+  },
+  "steam": {
+    name: "Steam",
+    column: "world",
+    title: "在线人数",
+    color: "blue",
+    type: "hottest",
+    home: "https://store.steampowered.com",
+  },
+  "tencent": {
+    name: "腾讯新闻",
+    column: "china",
+    color: "blue",
+    home: "https://news.qq.com",
+    sub: {
+      hot: {
+        title: "综合早报",
+        type: "hottest",
+        interval: Time.Common,
+        home: "https://news.qq.com/tag/aEWqxLtdgmQ=",
+      },
+    },
+  },
+  "freebuf": {
+    name: "Freebuf",
+    column: "china",
+    title: "网络安全",
+    color: "green",
+    type: "hottest",
+    home: "https://www.freebuf.com/",
+  },
+
+  "qqvideo": {
+    name: "腾讯视频",
+    column: "china",
+    color: "blue",
+    home: "https://v.qq.com/",
+    sub: {
+      "tv-hotsearch": {
+        title: "热搜榜",
+        type: "hottest",
+        interval: Time.Common,
+        home: "https://v.qq.com/channel/tv",
+
+      },
+    },
+  },
+  "iqiyi": {
+    name: "爱奇艺",
+    column: "china",
+    color: "green",
+    home: "https://www.iqiyi.com",
+    sub: {
+      "hot-ranklist": {
+        title: "热播榜",
+        type: "hottest",
+        interval: Time.Common,
+        home: "https://www.iqiyi.com",
+      },
+    },
+  },
 } as const satisfies Record<string, OriginSource>
 
 export function genSources() {
@@ -461,10 +548,8 @@ export function genSources() {
     _.filter(([_, v]) => {
       if (v.disable === "cf" && process.env.CF_PAGES) {
         return false
-      } else if (v.disable === true) {
-        return false
       } else {
-        return true
+        return v.disable !== true
       }
     }),
   )

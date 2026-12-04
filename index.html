@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="icon" type="image/png" href="/favicon.png" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" sizes="any" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- SEO Meta Tags -->
   <meta name="description" content="NewsNow - 实时新闻聚合阅读器，汇集全球热点新闻，提供优雅的阅读体验" />
@@ -24,7 +25,7 @@
   <meta name="twitter:description" content="实时新闻聚合阅读器，汇集全球热点新闻，提供优雅的阅读体验" />
   <meta name="twitter:image" content="https://newsnow.busiyi.world/og-image.svg" />
 
-  <meta name="theme-color" content="#F14D42" />
+  <meta name="theme-color" content="#3C282B" />
   <link rel="preload" href="/Baloo2-Bold.subset.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 
@@ -49,19 +50,6 @@
   </script>
 
   <script>
-    function safeParseString(str) {
-      try {
-        return JSON.parse(str)
-      } catch {
-        return ""
-      }
-    }
-    const theme = safeParseString(localStorage.getItem("color-scheme")) || "dark"
-    const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-    if (theme !== "light") {
-      document.documentElement.classList.add("dark")
-    }
-
     const query = new URLSearchParams(window.location.search)
     if (query.has("login") && query.has("user") && query.has("jwt")) {
       localStorage.setItem("user", query.get("user"))
